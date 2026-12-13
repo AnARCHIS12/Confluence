@@ -1,6 +1,6 @@
 # Collecte responsable
 
-RADAR est conçu pour la recherche documentaire et la découverte de communautés publiques, pas pour surveiller des personnes.
+Confluence est conçu pour la recherche documentaire et la découverte de communautés publiques, pas pour surveiller des personnes.
 
 ## Règles
 - N'indexer que les ressources accessibles légalement et conformément aux conditions de la source.
