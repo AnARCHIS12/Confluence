@@ -1,0 +1,13 @@
+[package]
+name = "radar"
+version = "0.1.0"
+edition = "2021"
+description = "Native desktop search and discovery application for public content and communities"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/AnARCHIS12/rencontre"
+
+[dependencies]
+slint = "1"
+
+[build-dependencies]
+slint-build = "1"
