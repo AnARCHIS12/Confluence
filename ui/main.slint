@@ -37,12 +37,14 @@ export component MainWindow inherits Window {
             Rectangle {
                 background: #1d2938;
                 border-radius: 8px;
-                padding: 8px;
-                Text {
-                    text: "DESKTOP · LOCAL";
-                    color: #93c5fd;
-                    font-size: 11px;
-                    font-weight: 700;
+                VerticalLayout {
+                    padding: 8px;
+                    Text {
+                        text: "DESKTOP · LOCAL";
+                        color: #93c5fd;
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
                 }
             }
         }
@@ -55,9 +57,9 @@ export component MainWindow inherits Window {
         Rectangle {
             background: #1a2230;
             border-radius: 14px;
-            padding: 22px;
 
             VerticalLayout {
+                padding: 22px;
                 spacing: 12px;
 
                 Text {
@@ -108,6 +110,7 @@ export component MainWindow inherits Window {
             vertical-stretch: 1;
 
             VerticalLayout {
+                padding: 20px;
                 alignment: center;
                 spacing: 8px;
 
