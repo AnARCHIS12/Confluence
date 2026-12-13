@@ -1,13 +1,13 @@
-# Architecture RADAR — Desktop Rust
+# Architecture Confluence — Desktop Rust
 
 ## Objectif
 
-Construire une application de bureau multiplateforme, locale et auto-hébergeable, qui permet de rechercher des contenus publics et des communautés par thème. RADAR ne tente pas d'identifier les convictions d'une personne ni de mesurer sa susceptibilité à la persuasion.
+Construire une application de bureau multiplateforme, locale et auto-hébergeable, qui permet de rechercher des contenus publics et des communautés par thème. Confluence ne tente pas d'identifier les convictions d'une personne ni de mesurer sa susceptibilité à la persuasion.
 
 ## Décisions structurantes
 
 - **Application** : Rust stable, une application desktop autonome.
-- **Interface** : Slint, compilée en code natif et rendue sans WebView.
+- **Interface** : Slint, interface compilée et rendue par le moteur Slint, sans WebView.
 - **Moteur** : bibliothèque Rust interne, indépendante de l'interface.
 - **Stockage MVP** : SQLite avec FTS5 ; base locale dans le répertoire de données de l'utilisateur.
 - **Collecteurs** : connecteurs Rust isolés derrière un contrat commun.
