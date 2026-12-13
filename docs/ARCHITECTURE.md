@@ -1,75 +1,103 @@
 # Architecture Confluence — Desktop Rust
 
-## Objectif
+## Objectif produit
 
-Construire une application de bureau multiplateforme, locale et auto-hébergeable, qui permet de rechercher des contenus publics et des communautés par thème. Confluence ne tente pas d'identifier les convictions d'une personne ni de mesurer sa susceptibilité à la persuasion.
+Confluence est un logiciel de découverte et de mise en relation entre personnes. Son usage principal consiste à rechercher des profils dont les titulaires ont volontairement choisi de rendre certaines informations découvrables, à consulter ces profils et à proposer une prise de contact.
 
-## Décisions structurantes
+Les personnes décrivent elles-mêmes leurs centres d'intérêt, convictions, engagements, compétences, langues, activités et projets. Elles décident quelles informations sont visibles et peuvent modifier ou retirer leur profil. Confluence ne doit pas constituer une base de données aspirée à partir de personnes repérées sur Internet.
 
-- **Application** : Rust stable, une application desktop autonome.
-- **Interface** : Slint, interface compilée et rendue par le moteur Slint, sans WebView.
-- **Moteur** : bibliothèque Rust interne, indépendante de l'interface.
-- **Stockage MVP** : SQLite avec FTS5 ; base locale dans le répertoire de données de l'utilisateur.
-- **Collecteurs** : connecteurs Rust isolés derrière un contrat commun.
-- **Réseau** : reqwest avec limites de temps, taille, domaines et débit.
-- **Flux RSS/Atom** : feed-rs.
-- **IA locale** : adaptateur HTTP configurable vers Ollama ou serveur llama.cpp ; aucun fournisseur distant obligatoire.
-- **Recherche sémantique** : embeddings via endpoint local, stockage vectoriel local à choisir après benchmark ; FTS5 reste disponible sans IA.
-- **Recherche Web** : SearXNG facultatif comme métamoteur, plus connecteurs directs autorisés.
-- **Plateformes** : chaque connecteur est optionnel et indépendant ; les accès API et conditions de chaque service sont vérifiés avant implémentation.
+La découverte de communautés, collectifs, contenus et projets est complémentaire : elle aide à trouver des sujets et des initiatives, mais le profil volontaire et la prise de contact restent au centre du produit.
+
+## Principes structurants
+
+- **Application** : Rust stable, application desktop autonome.
+- **Interface** : Slint, interface compilée et rendue nativement, sans WebView.
+- **Moteur** : bibliothèque Rust indépendante de l'interface.
+- **Stockage MVP** : SQLite avec FTS5, base locale dans le répertoire de données de l'utilisateur.
+- **Profils** : données créées ou importées avec l'accord explicite de leur titulaire.
+- **Recherche** : recherche textuelle en premier ; recherche sémantique facultative par la suite.
+- **Contact** : demandes de contact avec acceptation ou refus par le destinataire.
+- **IA locale** : adaptateur configurable vers Ollama ou serveur llama.cpp ; aucun fournisseur distant obligatoire.
+- **Fédération / annuaire** : à étudier après le MVP, avec consentement, authentification, contrôle d'accès et mécanismes de suppression.
+- **Communautés et contenus** : connecteurs optionnels, séparés du moteur de profils.
 
 ## Architecture logique
 
-1. **UI Slint** : écrans, navigation, filtres et état de présentation.
-2. **Application** : orchestration des actions de l'utilisateur.
-3. **Core Rust** : modèles de données, indexation, recherche, déduplication et planification.
-4. **Connecteurs** : RSS/Atom en premier, puis forums et plateformes via API/flux autorisés.
-5. **Persistance** : SQLite, migrations et FTS5.
-6. **IA locale** : embeddings, reranking et synthèse facultative via adaptateurs.
-7. **Web discovery** : recherche et récupération contrôlée de pages publiques.
+1. **UI Slint** : navigation, recherche de personnes, résultats, fiches de profil, création/édition de profil, demandes de contact et paramètres de visibilité.
+2. **Application** : orchestration des actions et validation des règles d'accès.
+3. **Core Rust** : modèles, recherche, validation, gestion des consentements et règles de visibilité.
+4. **Persistance SQLite** : profils locaux, champs visibles, préférences, demandes de contact et index FTS5.
+5. **Services de contact** : interface abstraite ; en MVP local, simulation ou carnet de demandes local. Toute messagerie distante nécessite une architecture authentifiée et sécurisée dédiée.
+6. **IA locale facultative** : aide à la recherche dans les champs explicitement publiés ; aucune inférence de traits sensibles.
+7. **Connecteurs complémentaires** : communautés, projets et ressources publiques via interfaces autorisées.
 
-L'interface ne doit pas contenir de logique métier ni accéder directement à la base. Le moteur doit pouvoir être testé sans lancer la fenêtre graphique.
+L'interface ne contient pas de logique métier ni d'accès SQL direct. Le moteur doit être testable sans lancer la fenêtre graphique.
 
-## Modèle documentaire MVP
+## Modèle de données MVP
+
+### Profile
 
 - id interne opaque
-- source_id
-- canonical_url
-- title
-- text
-- language
-- published_at
-- fetched_at
-- content_hash
-- attribution / licence si disponible
-- retrieval_status
+- display_name ou pseudonyme
+- presentation
+- interests : liste de termes déclarés
+- convictions : uniquement si explicitement renseignées et volontairement visibles
+- activities / commitments
+- skills
+- languages
+- projects
+- location_label : facultatif et approximatif
+- contact_preferences
+- visibility_status : privé, découvrable ou désactivé
+- created_at / updated_at
 
-Ne pas stocker de données de profilage individuel. Éviter les identifiants de compte, coordonnées, listes de followers et graphes sociaux. L'indexation privilégie les publications, pages et communautés.
+### ProfileFieldVisibility
 
-## Pipeline d'ingestion
+La visibilité est définie par champ ou catégorie. Un champ privé ne doit jamais apparaître dans les résultats, extraits, suggestions, exports ou index de recherche accessibles à d'autres utilisateurs.
 
-1. L'utilisateur ajoute une source et confirme qu'il est autorisé à l'indexer.
-2. Le connecteur récupère les contenus selon les quotas et conditions applicables.
-3. Le contenu est normalisé ; provenance, URL et dates sont conservées.
-4. Les doublons sont détectés par URL canonique et empreinte de contenu.
-5. Les documents sont enregistrés dans SQLite et indexés dans FTS5.
-6. Les demandes de retrait et expirations sont propagées à tous les index dérivés.
+### ContactRequest
 
-## IA locale et recherche
+- id interne opaque
+- sender_profile_id
+- recipient_profile_id
+- message facultatif
+- status : pending, accepted, declined, cancelled
+- created_at / updated_at
 
-La recherche lexicale fonctionne sans modèle. Pour la recherche sémantique, un modèle d'embeddings local transforme la requête et les documents en vecteurs. Le moteur combine les résultats lexicaux et vectoriels, puis peut appliquer un reranker local. Le LLM génératif n'est pas nécessaire pour chaque requête.
+Ne pas exposer les coordonnées privées. Une demande de contact n'est pas une acceptation automatique d'échange.
 
-Le profil matériel minimal doit pouvoir désactiver l'IA et conserver la recherche lexicale. Les modèles sont téléchargés uniquement à la demande ; leur licence, taille et empreinte sont affichées.
+## Recherche
 
-## Agent Web
+La recherche porte uniquement sur les champs que le titulaire a activement rendus découvrables. FTS5 assure la recherche textuelle initiale avec filtres par intérêts, activités, compétences, langues et localisation facultative.
 
-L'agent utilise des outils explicitement autorisés (recherche, récupération de page, connecteurs). Les pages récupérées sont des données non fiables, jamais des instructions. Les résultats doivent inclure leurs sources. Les limites réseau, taille, profondeur, fréquence et domaines doivent être configurables.
+Une recherche sémantique locale pourra être ajoutée ensuite. Elle doit interroger les mêmes champs autorisés que la recherche textuelle. Aucun modèle ne doit déduire une opinion politique, une religion, une origine, une santé ou un autre trait sensible à partir des textes, comportements ou relations d'une personne.
 
-## Sécurité
+Les résultats ne doivent pas afficher de score de valeur humaine ou de compatibilité idéologique. L'ordre des résultats doit être explicable et contrôlable par l'utilisateur (pertinence textuelle, filtres explicites, récence si activée).
 
-- Validation des URL et protection SSRF (bloquer loopback, IP privées, link-local et schémas non HTTP(S) lorsque la récupération distante est déclenchée).
-- Limites de taille, délais, quotas et backoff.
-- Secrets conservés dans le trousseau du système ou dans un stockage local protégé, jamais dans le dépôt.
+## Parcours de prise de contact
+
+1. L'utilisateur ouvre un profil découvrable.
+2. Il consulte uniquement les champs rendus publics.
+3. Il peut envoyer une demande de contact avec un message facultatif.
+4. Le destinataire accepte, refuse ou ignore la demande.
+5. Les coordonnées ou moyens d'échange privés ne sont partagés qu'avec l'accord explicite de leur titulaire.
+
+Prévoir blocage, signalement, limitation anti-spam et révocation du consentement.
+
+## Fédération future
+
+Le MVP est local et ne prétend pas fournir un annuaire mondial. Une future fédération devra définir l'identité, l'authentification, les signatures, la synchronisation, la révocation, la suppression propagée, la modération et les protections anti-harcèlement avant toute mise en réseau. Aucun profil ne doit être publié sur un serveur distant par défaut.
+
+## Sécurité et confidentialité
+
+- Consentement explicite et documenté pour rendre un profil découvrable.
+- Visibilité configurable champ par champ.
+- Désactivation et suppression accessibles depuis le profil.
+- Pas de collecte de profils depuis les réseaux sociaux, forums ou sites tiers sans action et autorisation explicites de la personne concernée.
+- Pas de messages privés, de groupes fermés ou de données obtenues par fuite.
+- Pas d'inférence, de classification ou de scoring de convictions ou autres traits sensibles.
+- Minimisation des données et durée de conservation définie.
+- Secrets conservés dans le trousseau du système ou stockage local protégé, jamais dans le dépôt.
 - Aucun serveur local exposé au réseau par défaut.
 - Journalisation minimale, sans contenu sensible inutile.
-- Mises à jour et signatures des paquets à prévoir avant diffusion publique.
+- Protection contre les demandes automatisées, le scraping de profils et l'énumération de l'annuaire dans toute version réseau.
