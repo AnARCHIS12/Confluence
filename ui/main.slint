@@ -9,7 +9,7 @@ export component MainWindow inherits Window {
     background: #11151d;
 
     in-out property <string> query: "";
-    in-out property <string> status: "Confluence est prêt. Le moteur local sera initialisé ici.";
+    in-out property <string> status: "Profils locaux · Mode privé";
     callback search-requested(string);
 
     VerticalLayout {
@@ -28,7 +28,7 @@ export component MainWindow inherits Window {
                     font-weight: 700;
                 }
                 Text {
-                    text: "Recherche et découverte de contenus publics";
+                    text: "Découvrir des personnes · Échanger · Créer des liens";
                     color: #9ca3af;
                     font-size: 14px;
                 }
@@ -63,14 +63,14 @@ export component MainWindow inherits Window {
                 spacing: 12px;
 
                 Text {
-                    text: "Explorer une idée";
+                    text: "Trouver des personnes";
                     color: #f9fafb;
                     font-size: 20px;
                     font-weight: 600;
                 }
 
                 Text {
-                    text: "Recherchez des publications, des blogs et des communautés à partir d'un sujet ou d'une question.";
+                    text: "Recherchez des profils volontaires à partir de leurs centres d'intérêt, convictions déclarées, engagements, compétences ou projets.";
                     color: #aab4c3;
                     font-size: 14px;
                     wrap: word-wrap;
@@ -82,7 +82,7 @@ export component MainWindow inherits Window {
 
                     LineEdit {
                         text <=> root.query;
-                        placeholder-text: "Ex. : entraide, autogestion, coopératives…";
+                        placeholder-text: "Ex. : autogestion, informatique libre, entraide…";
                     }
 
                     Button {
@@ -95,11 +95,83 @@ export component MainWindow inherits Window {
             }
         }
 
-        Text {
-            text: "Résultats";
-            color: #f3f4f6;
-            font-size: 18px;
-            font-weight: 600;
+        HorizontalLayout {
+            spacing: 12px;
+
+            Rectangle {
+                background: #171e29;
+                border-radius: 12px;
+                border-width: 1px;
+                border-color: #293241;
+                horizontal-stretch: 1;
+                min-height: 104px;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 6px;
+                    Text {
+                        text: "Mon profil";
+                        color: #f3f4f6;
+                        font-size: 17px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: "Présentez vos intérêts et choisissez ce que vous rendez visible.";
+                        color: #8b95a5;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            Rectangle {
+                background: #171e29;
+                border-radius: 12px;
+                border-width: 1px;
+                border-color: #293241;
+                horizontal-stretch: 1;
+                min-height: 104px;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 6px;
+                    Text {
+                        text: "Demandes de contact";
+                        color: #f3f4f6;
+                        font-size: 17px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: "Proposez un échange et gardez le contrôle de vos contacts.";
+                        color: #8b95a5;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            Rectangle {
+                background: #171e29;
+                border-radius: 12px;
+                border-width: 1px;
+                border-color: #293241;
+                horizontal-stretch: 1;
+                min-height: 104px;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 6px;
+                    Text {
+                        text: "Communautés et projets";
+                        color: #f3f4f6;
+                        font-size: 17px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: "Explorez les collectifs et initiatives en complément des profils.";
+                        color: #8b95a5;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
         }
 
         Rectangle {
@@ -115,13 +187,13 @@ export component MainWindow inherits Window {
                 spacing: 8px;
 
                 Text {
-                    text: "Aucun résultat pour le moment";
+                    text: "Les profils apparaîtront ici";
                     color: #d1d5db;
                     font-size: 16px;
                     horizontal-alignment: center;
                 }
                 Text {
-                    text: "La recherche locale et le premier connecteur RSS/Atom constituent les prochaines étapes.";
+                    text: "Le moteur local affichera les profils dont les titulaires ont choisi de rendre les informations découvrables.";
                     color: #8b95a5;
                     font-size: 13px;
                     horizontal-alignment: center;
