@@ -2,9 +2,9 @@
 name = "confluence-desktop"
 version = "0.1.0"
 edition = "2021"
-description = "Desktop application for discovering public ideas, content and communities"
+description = "Desktop application for opt-in people discovery and connection"
 license = "AGPL-3.0-or-later"
-repository = "https://github.com/AnARCHIS12/rencontre"
+repository = "https://github.com/AnARCHIS12/Confluence"
 
 [[bin]]
 name = "confluence"
