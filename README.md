@@ -1,41 +1,45 @@
 # RADAR
 
-**Moteur libre de recherche et de découverte de contenus et de communautés publiques.**
+**Application desktop libre de recherche et de découverte de contenus et de communautés publiques.**
 
-RADAR explore des sources ouvertes et autorisées (blogs, flux RSS, forums et plateformes disposant d'interfaces d'accès adaptées) pour permettre une recherche lexicale et sémantique multilingue. Il indexe des **contenus et des communautés**, pas des profils politiques individuels.
+RADAR est conçu comme un logiciel de bureau multiplateforme, développé en Rust. Il explore des sources publiques et autorisées (blogs, flux RSS, forums et plateformes disposant d'interfaces d'accès adaptées) pour permettre une recherche lexicale et sémantique multilingue. Il indexe des **contenus et des communautés**, pas des profils politiques individuels.
 
-> Statut : prototype en construction. Les fonctionnalités décrites dans la feuille de route ne sont pas toutes implémentées.
+> Statut : prototype desktop en construction. Le moteur de recherche, les connecteurs et l'intégration IA sont encore en développement.
 
 ## Principes
 
 - Logiciel libre sous GNU AGPL-3.0-or-later.
-- Auto-hébergement, transparence des sources et portabilité.
-- Modèles d'IA locaux et interchangeables ; aucune API d'IA payante obligatoire.
+- Application desktop native : pas de navigateur intégré ni de WebView.
+- Linux en première cible ; Windows et macOS dans les objectifs multiplateformes.
+- Rust pour l'application, le moteur, les collecteurs et le stockage local.
+- Fonctionnement local par défaut ; aucune API d'IA payante obligatoire.
+- Modèles locaux interchangeables via Ollama ou llama.cpp.
 - Respect des conditions d'utilisation, des limites d'accès et des droits des plateformes et auteurs.
 - Pas de profilage politique individuel, de score de persuasion ou de collecte d'espaces privés.
 - Minimisation des données, provenance et mécanismes de retrait.
 
-## Démarrage
+## Démarrage (prototype)
 
-Le prototype initial expose une API Go avec un endpoint de santé.
+Prérequis : Rust stable et Cargo.
 
 ```sh
-docker compose up --build
-curl http://localhost:8080/healthz
+cargo run
 ```
 
-Réponse attendue :
+Pour compiler une version optimisée :
 
-```json
-{"status":"ok","service":"radar-api"}
+```sh
+cargo build --release
 ```
 
-## Structure
+## Technologies
 
-- `backend/api` : API HTTP Go.
-- `collectors` : futurs connecteurs de sources publiques autorisées.
-- `ai` : contrats et configuration des modèles locaux.
-- `docs` : architecture, feuille de route et décisions.
+- **Rust** : application desktop et moteur RADAR.
+- **Slint** : interface graphique native, sans WebView.
+- **SQLite + FTS5** : stockage local et recherche textuelle pour le MVP.
+- **Ollama / llama.cpp** : exécution facultative de modèles locaux.
+- **SearXNG** : fournisseur facultatif de résultats Web ; RADAR conserve ses propres connecteurs.
+- **reqwest / feed-rs** : réseau et lecture RSS/Atom.
 
 ## Documentation
 
