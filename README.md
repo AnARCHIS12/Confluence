@@ -1,8 +1,8 @@
 # Confluence
 
-**Logiciel desktop libre de recherche et de découverte de contenus et de communautés publiques.**
+**Logiciel desktop libre de recherche et de découverte de contenus, de communautés et de personnes.**
 
-Confluence est conçu comme une application de bureau multiplateforme développée en Rust. Le logiciel explore des sources publiques et autorisées (blogs, flux RSS, forums et plateformes disposant d'interfaces d'accès adaptées) pour permettre une recherche lexicale et sémantique multilingue. Il indexe des **contenus et des communautés**, pas des profils politiques individuels.
+Confluence est conçu comme une application de bureau multiplateforme développée en Rust. Le logiciel explore des sources publiques et autorisées (blogs, flux RSS, forums et plateformes disposant d'interfaces d'accès adaptées) pour permettre une recherche lexicale et sémantique multilingue. Il permet également de rechercher des personnes qui choisissent de rendre leur profil découvrable, afin de se rencontrer et d'échanger autour d'intérêts, de valeurs ou de projets communs.
 
 ## Principes
 
