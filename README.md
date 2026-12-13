@@ -4,10 +4,6 @@
 
 Confluence est conçu comme une application de bureau multiplateforme développée en Rust. Le logiciel explore des sources publiques et autorisées (blogs, flux RSS, forums et plateformes disposant d'interfaces d'accès adaptées) pour permettre une recherche lexicale et sémantique multilingue. Il indexe des **contenus et des communautés**, pas des profils politiques individuels.
 
-> Statut : prototype desktop en construction. Le moteur de recherche, les connecteurs et l'intégration IA sont encore en développement.
-
-> **Nom de projet :** Confluence est utilisé ici comme nom de travail. Ce projet indépendant n'est ni développé par Atlassian ni affilié à cette société. Le nom devra faire l'objet d'une vérification juridique et de disponibilité avant une publication officielle.
-
 ## Principes
 
 - Logiciel libre sous GNU AGPL-3.0-or-later.
