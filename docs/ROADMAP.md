@@ -1,56 +1,61 @@
-# Feuille de route RADAR
+# Feuille de route RADAR Desktop
 
-## Phase 0 — Fondations (en cours)
-- [x] Créer le dépôt et choisir AGPL-3.0-or-later.
-- [x] Définir les principes de collecte et de non-profilage individuel.
-- [x] Ajouter une première API Go et un environnement Docker.
-- [ ] CI, tests automatisés et formatage.
-- [ ] Contrat commun pour les connecteurs.
+## Phase 0 — Socle desktop (en cours)
+- [x] Dépôt public et licence AGPL-3.0-or-later.
+- [x] Choix d'une application desktop Rust sans WebView.
+- [x] Prototype de fenêtre Slint.
+- [ ] CI Linux et tests de compilation.
+- [ ] Icônes, métadonnées et packaging Linux.
 
-## Phase 1 — MVP de recherche
-- [ ] Collecteur RSS/Atom avec liste de sources explicitement configurées.
-- [ ] Normalisation des documents, déduplication et provenance.
-- [ ] PostgreSQL pour les métadonnées.
-- [ ] Recherche lexicale et filtres par source, langue et date.
-- [ ] Interface Vue.js minimale.
-- [ ] Suppression/retrait et règles de conservation.
+## Phase 1 — Moteur local
+- [ ] Crate Rust `radar-core` indépendant de l'interface.
+- [ ] Modèle Source / Document / SearchResult.
+- [ ] SQLite, migrations et FTS5.
+- [ ] Ajout, pause, suppression et test d'une source.
+- [ ] Recherche textuelle avec filtres source/langue/date.
+- [ ] Déduplication et provenance.
+- [ ] Tests unitaires et tests d'intégration.
 
-## Phase 2 — Recherche sémantique locale
-- [ ] Adaptateur d'inférence compatible Ollama et llama.cpp.
-- [ ] Embeddings multilingues configurables (modèle choisi par l'administrateur).
-- [ ] Index vectoriel avec pgvector, optionnel.
-- [ ] Recherche hybride lexicale + vectorielle.
-- [ ] Reranking facultatif.
-- [ ] Tests de qualité sur corpus multilingue documenté.
+## Phase 2 — Premier connecteur
+- [ ] Connecteur RSS/Atom en Rust.
+- [ ] Planification des mises à jour et backoff.
+- [ ] Limites de taille, fréquence et durée.
+- [ ] Respect des demandes de retrait et de suppression locale.
+- [ ] Écran Sources et historique de collecte.
 
-## Phase 3 — Connecteurs communautaires
-- [ ] Discourse via API publique configurée.
-- [ ] Lemmy et Mastodon via API/flux publics et selon les règles de chaque instance.
-- [ ] Reddit et YouTube selon les accès et quotas applicables.
-- [ ] Registre des connecteurs, état, quotas et erreurs.
-- [ ] Aucun contournement de connexion, CAPTCHA, paywall ou contrôle d'accès.
+## Phase 3 — IA locale
+- [ ] Adaptateur Ollama.
+- [ ] Adaptateur llama.cpp server.
+- [ ] Détection des modèles et test de connexion.
+- [ ] Embeddings multilingues configurables.
+- [ ] Recherche hybride FTS5 + vecteurs.
+- [ ] Reranker facultatif.
+- [ ] Aucun modèle obligatoire pour utiliser le logiciel.
 
-## Phase 4 — Agent de recherche Web
-- [ ] SearXNG configurable comme fournisseur de résultats.
-- [ ] Récupération contrôlée des pages publiques autorisées.
-- [ ] Citations et URL d'origine pour chaque affirmation.
-- [ ] Limites de profondeur, durée, taille et nombre de requêtes.
-- [ ] Protection contre les instructions malveillantes présentes dans les pages.
-- [ ] L'agent propose des recherches et synthèses ; il ne collecte pas de données privées.
+## Phase 4 — Recherche Web et connecteurs
+- [ ] Intégration SearXNG facultative.
+- [ ] Récupération contrôlée de pages publiques.
+- [ ] Discourse, Lemmy et Mastodon selon API et règles des instances.
+- [ ] Reddit et YouTube selon accès et quotas.
+- [ ] Connecteurs Meta, TikTok et X uniquement si les accès officiels permettent le cas d'usage.
+- [ ] Registre des connecteurs, quotas, erreurs et état.
 
-## Phase 5 — Interface et exploration
-- [ ] Recherche avancée et filtres.
+## Phase 5 — Exploration
+- [ ] Recherche sémantique multilingue.
+- [ ] Catégories thématiques appliquées aux publications, pas aux personnes.
 - [ ] Pages de sources et communautés.
-- [ ] Tendances agrégées par thème, langue et période, avec seuils anti-réidentification.
+- [ ] Tendances agrégées avec seuils anti-réidentification.
 - [ ] Carte uniquement lorsque la localisation est explicitement publique et pertinente.
-- [ ] Export des résultats avec provenance.
+- [ ] Export avec URL et provenance.
 
-## Phase 6 — Durcissement et publication
+## Phase 6 — Qualité et publication
+- [ ] Tests Linux, Windows et macOS.
 - [ ] Audit sécurité, confidentialité et licences des modèles.
-- [ ] Documentation d'installation et sauvegarde/restauration.
+- [ ] Paquets natifs (AppImage / Flatpak / RPM / DEB selon plateforme).
+- [ ] Documentation installation, sauvegarde et restauration.
 - [ ] Tests de charge et profils matériel minimal/standard.
-- [ ] Politique de retrait, journalisation minimale et politique de conservation.
 - [ ] Première version stable.
 
 ## Critères du MVP
-Un utilisateur doit pouvoir configurer des flux RSS, lancer une collecte, consulter des documents dédupliqués et rechercher par mots-clés. La recherche doit fonctionner sans aucun modèle d'IA ni compte auprès d'un fournisseur externe.
+
+L'utilisateur peut lancer RADAR sur son ordinateur, ajouter des flux RSS, collecter des publications, les indexer localement dans SQLite/FTS5 et effectuer une recherche textuelle avec provenance. Le tout fonctionne sans compte distant, sans modèle IA et sans service cloud.
