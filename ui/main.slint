@@ -1,0 +1,150 @@
+import { Button, LineEdit } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "RADAR";
+    width: 1100px;
+    height: 720px;
+    min-width: 760px;
+    min-height: 520px;
+    background: #11151d;
+
+    in-out property <string> query: "";
+    in-out property <string> status: "RADAR est prêt. Le moteur local sera initialisé ici.";
+    callback search-requested(string);
+
+    VerticalLayout {
+        padding: 28px;
+        spacing: 18px;
+
+        HorizontalLayout {
+            alignment: center;
+
+            VerticalLayout {
+                spacing: 3px;
+                Text {
+                    text: "RADAR";
+                    color: #f3f4f6;
+                    font-size: 32px;
+                    font-weight: 700;
+                }
+                Text {
+                    text: "Recherche et découverte de contenus publics";
+                    color: #9ca3af;
+                    font-size: 14px;
+                }
+            }
+
+            Rectangle {
+                background: #1d2938;
+                border-radius: 8px;
+                padding: 8px;
+                Text {
+                    text: "DESKTOP · LOCAL";
+                    color: #93c5fd;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #293241;
+        }
+
+        Rectangle {
+            background: #1a2230;
+            border-radius: 14px;
+            padding: 22px;
+
+            VerticalLayout {
+                spacing: 12px;
+
+                Text {
+                    text: "Explorer une idée";
+                    color: #f9fafb;
+                    font-size: 20px;
+                    font-weight: 600;
+                }
+
+                Text {
+                    text: "Recherchez des publications, des blogs et des communautés à partir d'un sujet ou d'une question.";
+                    color: #aab4c3;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                }
+
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: center;
+
+                    LineEdit {
+                        text <=> root.query;
+                        placeholder-text: "Ex. : entraide, autogestion, coopératives…";
+                    }
+
+                    Button {
+                        text: "Rechercher";
+                        clicked => {
+                            root.search-requested(root.query);
+                        }
+                    }
+                }
+            }
+        }
+
+        Text {
+            text: "Résultats";
+            color: #f3f4f6;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        Rectangle {
+            background: #171e29;
+            border-radius: 12px;
+            border-width: 1px;
+            border-color: #293241;
+            vertical-stretch: 1;
+
+            VerticalLayout {
+                alignment: center;
+                spacing: 8px;
+
+                Text {
+                    text: "Aucun résultat pour le moment";
+                    color: #d1d5db;
+                    font-size: 16px;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "La recherche locale et le premier connecteur RSS/Atom constituent les prochaines étapes.";
+                    color: #8b95a5;
+                    font-size: 13px;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #293241;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            Text {
+                text: "RADAR · Logiciel libre · AGPL-3.0-or-later";
+                color: #778294;
+                font-size: 11px;
+            }
+            Text {
+                text: root.status;
+                color: #93c5fd;
+                font-size: 11px;
+                horizontal-alignment: right;
+            }
+        }
+    }
+}
