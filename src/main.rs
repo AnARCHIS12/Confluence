@@ -15,7 +15,7 @@ fn main() -> Result<(), slint::PlatformError> {
                 app.set_status(
                     "Le moteur de recherche local sera connecté dans la prochaine étape.".into(),
                 );
-                println!("RADAR search query: {query}");
+                println!("Confluence search query: {query}");
             }
         }
     });
