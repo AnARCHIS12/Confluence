@@ -1,7 +1,7 @@
 import { Button, LineEdit } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
-    title: "RADAR";
+    title: "Confluence";
     width: 1100px;
     height: 720px;
     min-width: 760px;
@@ -9,7 +9,7 @@ export component MainWindow inherits Window {
     background: #11151d;
 
     in-out property <string> query: "";
-    in-out property <string> status: "RADAR est prêt. Le moteur local sera initialisé ici.";
+    in-out property <string> status: "Confluence est prêt. Le moteur local sera initialisé ici.";
     callback search-requested(string);
 
     VerticalLayout {
@@ -22,7 +22,7 @@ export component MainWindow inherits Window {
             VerticalLayout {
                 spacing: 3px;
                 Text {
-                    text: "RADAR";
+                    text: "Confluence";
                     color: #f3f4f6;
                     font-size: 32px;
                     font-weight: 700;
@@ -138,7 +138,7 @@ export component MainWindow inherits Window {
         HorizontalLayout {
             alignment: center;
             Text {
-                text: "RADAR · Logiciel libre · AGPL-3.0-or-later";
+                text: "Confluence · Logiciel libre · AGPL-3.0-or-later";
                 color: #778294;
                 font-size: 11px;
             }
