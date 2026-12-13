@@ -1,4 +1,4 @@
-# Feuille de route RADAR Desktop
+# Feuille de route Confluence Desktop
 
 ## Phase 0 — Socle desktop (en cours)
 - [x] Dépôt public et licence AGPL-3.0-or-later.
@@ -8,7 +8,7 @@
 - [ ] Icônes, métadonnées et packaging Linux.
 
 ## Phase 1 — Moteur local
-- [ ] Crate Rust `radar-core` indépendant de l'interface.
+- [ ] Crate Rust `confluence-core` indépendant de l'interface.
 - [ ] Modèle Source / Document / SearchResult.
 - [ ] SQLite, migrations et FTS5.
 - [ ] Ajout, pause, suppression et test d'une source.
@@ -58,4 +58,4 @@
 
 ## Critères du MVP
 
-L'utilisateur peut lancer RADAR sur son ordinateur, ajouter des flux RSS, collecter des publications, les indexer localement dans SQLite/FTS5 et effectuer une recherche textuelle avec provenance. Le tout fonctionne sans compte distant, sans modèle IA et sans service cloud.
+L'utilisateur peut lancer Confluence sur son ordinateur, ajouter des flux RSS, collecter des publications, les indexer localement dans SQLite/FTS5 et effectuer une recherche textuelle avec provenance. Le tout fonctionne sans compte distant, sans modèle IA et sans service cloud.
